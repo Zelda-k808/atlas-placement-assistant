@@ -1,0 +1,2 @@
+Pre-Placement Offers (PPO)
+A PPO from an internship counts as a placement offer and is placed in a tier by CTC (see ctc_definition.txt). The student must accept or decline within 7 days of receiving the PPO letter. After acceptance, the student is treated as placed.

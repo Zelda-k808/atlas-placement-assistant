@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlas SkillTech · Placement Cell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;500;620&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #172033;
+      --ink-soft: #3d4a60;
+      --paper: #f4efe6;
+      --card: #fffdf8;
+      --line: #e2d8c8;
+      --navy: #1c3148;
+      --navy-deep: #122333;
+      --brass: #b86e2f;
+      --brass-soft: #f3e2cf;
+      --moss: #2f6b4f;
+      --moss-soft: #e5f2ea;
+      --clay: #8c3d32;
+      --clay-soft: #f8e6e2;
+      --shadow: 0 18px 40px rgba(23, 32, 51, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 8% -10%, #f7e7cf 0%, transparent 60%),
+        radial-gradient(700px 380px at 100% 0%, #dce8ef 0%, transparent 55%),
+        var(--paper);
+      font-family: "Outfit", sans-serif;
+      font-weight: 380;
+    }
+    .shell {
+      min-height: 100%;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 360px;
+    }
+    aside {
+      background: var(--navy-deep);
+      color: #f6f1e8;
+      padding: 26px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .mark {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #e8c48a, #b86e2f);
+      color: #1b140c;
+      display: grid;
+      place-items: center;
+      font-family: "Fraunces", serif;
+      font-weight: 640;
+      font-size: 18px;
+      animation: crest 4.5s ease-in-out infinite;
+    }
+    @keyframes crest {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .mark small {
+      display: block;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #c9bba8;
+    }
+    .mark strong {
+      font-family: "Fraunces", serif;
+      font-weight: 520;
+      font-size: 18px;
+    }
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    nav button {
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #eadfD2;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    nav button:hover { background: rgba(255,255,255,0.06); }
+    nav button.active {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .lede {
+      margin: 0;
+      color: #d7ccbf;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #eadfD2;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8d8d8d;
+    }
+    .dot.ok { background: #7dcea0; box-shadow: 0 0 0 0 rgba(125, 206, 160, 0.6); animation: pulse 2.2s ease-out infinite; }
+    .dot.bad { background: #e07a6a; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(125, 206, 160, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(125, 206, 160, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(125, 206, 160, 0); }
+    }
+    .footnote {
+      margin-top: auto;
+      font-size: 12px;
+      color: #b5a896;
+      line-height: 1.45;
+    }
+    main {
+      min-height: 100vh;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      animation: view-in 0.35s ease;
+    }
+    .view.on { display: flex; }
+    @keyframes view-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    header.top { padding: 22px 32px 8px; }
+    header.top h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-weight: 520;
+      font-size: 32px;
+      letter-spacing: -0.03em;
+    }
+    header.top p { margin: 6px 0 0; color: var(--ink-soft); }
+    #thread {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 32px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg { max-width: 760px; width: fit-content; animation: rise 0.42s cubic-bezier(.2,.7,.2,1) both; }
+    .msg.user { align-self: flex-end; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    .bubble {
+      border-radius: 18px;
+      padding: 14px 16px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .user .bubble {
+      background: var(--navy);
+      color: #f7f3ec;
+      border-bottom-right-radius: 6px;
+    }
+    .assistant .bubble, .welcome .bubble {
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-bottom-left-radius: 6px;
+    }
+    .error .bubble { background: var(--clay-soft); border: 1px solid #efc8c1; }
+    .time {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #8b8174;
+    }
+    .user .time { text-align: right; }
+    .meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      color: #6a3e14;
+    }
+    .chip.none { background: var(--clay-soft); color: var(--clay); }
+    .reason { margin-top: 6px; font-size: 12.5px; color: var(--ink-soft); }
+    .copy {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .copy:hover { color: var(--ink); }
+    .pending .bubble { color: var(--ink-soft); }
+    .dots { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
+    .dots span {
+      width: 6px; height: 6px; border-radius: 50%; background: #b86e2f;
+      animation: blink 1.1s infinite ease-in-out;
+    }
+    .dots span:nth-child(2) { animation-delay: 0.15s; }
+    .dots span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-3px); }
+    }
+    .starters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button.prompt, button.faq-ask {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 13.5px;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    button.prompt:hover, button.faq-ask:hover {
+      transform: translateY(-2px);
+      border-color: #c9a27a;
+      box-shadow: var(--shadow);
+    }
+    form {
+      padding: 4px 32px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    textarea {
+      width: 100%;
+      resize: none;
+      min-height: 56px;
+      max-height: 160px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 14px 16px;
+      font: inherit;
+      font-size: 15.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    textarea:focus { border-color: #c9a27a; box-shadow: 0 0 0 4px rgba(184, 110, 47, 0.12); }
+    button.send {
+      height: 56px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--brass);
+      color: #fffaf4;
+      font: inherit;
+      font-weight: 620;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    button.send:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
+    button.send:disabled { opacity: 0.55; cursor: wait; }
+    .composer-row {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    button.clear, button.linkish {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .guard {
+      grid-column: 1 / -1;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      background: rgba(255,255,255,0.55);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .page {
+      padding: 8px 32px 40px;
+      max-width: 860px;
+    }
+    .page h2 {
+      font-family: "Fraunces", serif;
+      font-weight: 520;
+      font-size: 22px;
+      margin: 28px 0 10px;
+    }
+    .cards { display: grid; gap: 10px; }
+    details.faq {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0 16px;
+      box-shadow: var(--shadow);
+    }
+    details.faq summary {
+      cursor: pointer;
+      padding: 14px 0;
+      font-weight: 500;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary:after {
+      content: "+";
+      color: var(--brass);
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+    details.faq[open] summary:after { content: "–"; }
+    details.faq p { margin: 0 0 14px; color: var(--ink-soft); line-height: 1.55; }
+    .rules { display: grid; gap: 12px; }
+    .rule {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      animation: rise 0.45s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .rule b {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--brass-soft);
+      color: #6a3e14;
+      font-family: "Fraunces", serif;
+    }
+    .rule h3 { margin: 0 0 4px; font-size: 16px; font-weight: 620; }
+    .rule p { margin: 0; color: var(--ink-soft); line-height: 1.5; font-size: 14.5px; }
+    .gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 35, 51, 0.46);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 5;
+      animation: view-in 0.3s ease;
+    }
+    .gate[hidden] { display: none; }
+    .sheet {
+      width: min(520px, 100%);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(18, 35, 51, 0.25);
+    }
+    .sheet h2 { font-family: "Fraunces", serif; font-weight: 520; margin: 0 0 8px; }
+    .sheet ul { margin: 0 0 16px; padding-left: 18px; color: var(--ink-soft); line-height: 1.5; }
+    .sheet button {
+      border: 0;
+      background: var(--navy);
+      color: #fffaf4;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font: inherit;
+      font-weight: 620;
+      cursor: pointer;
+    }
+    .confirm {
+      font-size: 13px;
+      color: var(--clay);
+    }
+    .spec-rail {
+      background: #ece5d8;
+      border-left: 1px solid var(--line);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    .spec-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      box-shadow: 0 8px 20px rgba(23, 32, 51, 0.04);
+    }
+    .spec-card h3 {
+      margin: 0 0 8px;
+      font-family: "Fraunces", serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spec-card pre {
+      margin: 0;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #172033;
+      color: #f3ede2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .spec-rules {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+    .spec-rules li { margin-bottom: 5px; }
+    .spec-rules code, .spec-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: var(--brass-soft);
+      color: #6a3e14;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .quick-strip {
+      padding: 6px 32px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .quick-label {
+      font-size: 11.5px;
+      font-weight: 620;
+      color: var(--ink-soft);
+      margin-right: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    button.qchip {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button.qchip:hover {
+      transform: translateY(-1px);
+      border-color: var(--brass);
+      background: #fff;
+    }
+    button.qchip.active {
+      background: var(--navy);
+      color: #fffaf4;
+      border-color: var(--navy);
+    }
+    .doc-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .doc-preview {
+      margin-top: 8px;
+      padding: 9px 10px;
+      background: #f8f4ec;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      white-space: pre-wrap;
+      display: none;
+    }
+    .btn-mini {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mini:hover { border-color: var(--brass); }
+    details.raw-json {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+    details.raw-json summary { cursor: pointer; font-weight: 500; }
+    details.raw-json pre {
+      margin: 6px 0 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #172033;
+      color: #f3ede2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    @media (max-width: 1160px) {
+      .shell { grid-template-columns: 240px 1fr; }
+      .spec-rail { grid-column: 1 / -1; max-height: none; border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { padding-bottom: 12px; }
+      .footnote { display: none; }
+      nav { flex-direction: row; flex-wrap: wrap; }
+      header.top, #thread, form, .page, .quick-strip { padding-left: 16px; padding-right: 16px; }
+      header.top h1 { font-size: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="mark">
+        <div class="crest">A</div>
+        <div>
+          <small>Atlas SkillTech</small>
+          <strong>Placement Cell</strong>
+        </div>
+      </div>
+      <p class="lede">Policy, live drives, eligibility, registration, withdrawal, and helpdesk tickets — grounded in university records.</p>
+      <nav>
+        <button type="button" data-view="chat" class="active">Chat</button>
+        <button type="button" data-view="faq">FAQ</button>
+        <button type="button" data-view="rules">House rules</button>
+      </nav>
+      <div class="status-row"><span class="dot" id="dot"></span><span id="health">Checking the model…</span></div>
+      <p class="footnote">Chat history stays in this browser. Reloading the page brings the same conversation back. Clearing it removes that copy.</p>
+    </aside>
+    <main>
+      <section class="view on" id="view-chat">
+        <header class="top">
+          <h1>Talk to the placement assistant</h1>
+          <p id="chat-sub">Ask in plain language. Include your student ID when the question is about you.</p>
+        </header>
+        <div id="thread"></div>
+        <div class="quick-strip" id="quick-strip">
+          <span class="quick-label">1-Click Ask:</span>
+        </div>
+        <form id="composer">
+          <textarea id="query" rows="2" maxlength="4000" placeholder="Ask about CTC tiers, a drive, or say “Am I eligible? My ID is P3003.”"></textarea>
+          <button class="send" id="send" type="submit">Ask</button>
+          <div class="composer-row">
+            <button class="clear" id="clear" type="button">Clear conversation</button>
+            <span id="count" class="time">0 / 4000</span>
+          </div>
+          <p class="guard">Keep it suitable for a university desk: no explicit, abusive, or harassing messages, no other student’s ID, and no passwords. The assistant answers from Atlas policy and live placement tools.</p>
+        </form>
+      </section>
+
+      <section class="view" id="view-faq">
+        <header class="top">
+          <h1>FAQ</h1>
+          <p>How this desk works, what it can look up, and what it will refuse.</p>
+        </header>
+        <div class="page">
+          <div class="cards" id="faq"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-rules">
+        <header class="top">
+          <h1>House rules</h1>
+          <p>The same limits a university placement chatbot should keep, written where you can read them.</p>
+        </header>
+        <div class="page">
+          <div class="rules" id="rules"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="spec-rail" aria-label="Requirements and Output Specification">
+      <div class="spec-card">
+        <h3>
+          <span>Expected Output Format</span>
+          <button type="button" class="btn-mini" id="reset-state">Reset Tools</button>
+        </h3>
+        <pre>{
+  "query": "...",
+  "answer": "...",
+  "source": "document: &lt;file&gt;.txt",
+     // or "tool: &lt;function_name&gt;"
+     // or "document: &lt;file&gt;.txt + tool: &lt;function_name&gt;"
+     // or "model: fine-tuned"
+     // or "none" (no valid answer / clarifying question)
+  "confidence_or_reasoning": "short justification of how the answer was derived"
+}</pre>
+      </div>
+
+      <div class="spec-card">
+        <h3><span>Live JSON Output</span></h3>
+        <pre id="live-json">Ask any question or click a quick prompt to inspect the exact emitted JSON.</pre>
+      </div>
+
+      <div class="spec-card">
+        <h3><span>Rules</span></h3>
+        <ul class="spec-rules">
+          <li><strong>CLI:</strong> <code>python run.py --queries queries.json --out results.json</code> (uses <code>requirements.txt</code> &amp; env/local backend).</li>
+          <li><strong>No Hard-Coding:</strong> Live checks/actions run against <code>tools_stub.py</code> (every call is logged).</li>
+          <li><strong>No Hallucinations:</strong> State only facts in <code>docs/</code> or tool outputs. If unanswerable, say so and set <code>source</code> to <code>"none"</code>.</li>
+          <li><strong>Ambiguity:</strong> Ask a clarifying question or state assumptions explicitly — never silently guess.</li>
+          <li><strong>Sample Data:</strong> All names, fees, dates, and policies are fictional sample data.</li>
+        </ul>
+      </div>
+
+      <div class="spec-card">
+        <h3><span>Docs &amp; Tools Reference</span></h3>
+        <div id="sample-ref" style="font-size:11.5px;color:var(--ink-soft);line-height:1.45;"></div>
+        <div class="doc-grid" id="tool-chips"></div>
+        <div class="doc-grid" id="doc-chips"></div>
+        <div class="doc-preview" id="doc-preview"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="gate" id="gate" hidden>
+    <div class="sheet">
+      <h2>Before you start</h2>
+      <p>This desk is for Atlas SkillTech placement and internship questions.</p>
+      <ul>
+        <li>No explicit, sexual, violent, or harassing messages.</li>
+        <li>Use your own student ID. Leave other students’ records alone.</li>
+        <li>Never paste passwords, OTPs, or portal credentials.</li>
+        <li>Registration, withdrawal, and tickets happen only when you clearly ask.</li>
+      </ul>
+      <button type="button" id="accept">I understand — open the chat</button>
+    </div>
+  </div>
+
+  <script>
+    const STORE = "atlas-placement-chat-v1";
+    const EXAMPLES = [
+      "What are the CTC tiers?",
+      "What is the required resume format?",
+      "What is the status of the NimbusSoft drive?",
+      "Am I eligible for placements? My ID is P3003.",
+      "Register me (P3001) for Zenith Analytics.",
+      "What is the status of ticket TKT-9002?",
+      "I'm P3005, placed at Zenith for 9 LPA. Can I apply to NimbusSoft?",
+      "P3004 here - can I register for NimbusSoft?",
+      "What stipend does Atlas pay during the CRP?",
+      "Can I register?"
+    ];
+    const QUICK_CHIPS = [
+      ["CTC Tiers (Doc)", "What are the CTC tiers?"],
+      ["Resume Format (Doc)", "What is the required resume format?"],
+      ["NimbusSoft (Tool)", "What is the status of the NimbusSoft drive?"],
+      ["P3003 Eligible? (Tool)", "Am I eligible for placements? My ID is P3003."],
+      ["Register P3001 (Action)", "Register me (P3001) for Zenith Analytics."],
+      ["P3005 + BrightPay (Mixed)", "I am P3005 (placed at Zenith Analytics for 9 LPA). Can I sit for the BrightPay drive?"],
+      ["P3004 + Nimbus (Mixed)", "P3004 here - can I register for NimbusSoft?"],
+      ["Withdraw Orbit (Mixed)", "Withdraw P3005 from Orbit Labs. Will there be any penalty?"],
+      ["CRP Stipend (Trick)", "What stipend does Atlas pay during the CRP?"],
+      ["Can I register? (Ambig)", "Can I register?"]
+    ];
+    const FAQ = [
+      ["What can I ask?", "Placement rules, CTC tiers, internships, PPOs, resume format, dress code, a live drive, your eligibility, an application, or a helpdesk ticket. Ask the way you would ask the cell."],
+      ["When do I need a student ID?", "Policy questions stand on their own. Anything about you — eligibility, an application, registration, or withdrawal — needs the ID you were given, such as P3003."],
+      ["Will it register me if I only ask whether I can?", "No. “Can I register?” is a question. Registration, withdrawal, and a new ticket run only when you clearly tell it to do that, with the details the tool needs."],
+      ["Where do answers come from?", "University policy files in the placement pack, and the live tools for eligibility, drive status, applications, registration, withdrawal, and tickets. Each reply shows the document or tool it used."],
+      ["What if the policy does not say?", "The assistant should tell you the fact is not in the documents or the live tools. It is not meant to guess a fee, a stipend, a date, or a rule."],
+      ["Does a reload wipe the chat?", "No. This browser keeps the conversation in local storage and restores it when you come back. Clearing the conversation deletes that copy on this computer."],
+      ["Who else can read this chat?", "The page stores it only in this browser. The assistant still sends each new question to the local model on your Mac so it can answer."],
+      ["Why does a reply take a while?", "A careful answer may search the policy files and call a live tool before it writes back. A minute is normal on the local model."],
+      ["What if an answer looks wrong?", "Check the source line under the reply. For a dispute about an offer, a penalty, or your record, contact the Placement Cell directly. This desk does not replace them."],
+      ["What is out of bounds?", "Explicit or abusive content, another student’s ID, passwords, forged documents, and requests to skip eligibility. Those belong in the house rules."]
+    ];
+    const RULES = [
+      ["01", "Stay with the placement desk", "Ask about policy, drives, eligibility, applications, internships, and tickets. General homework, personal counselling, and unrelated tasks are outside this desk."],
+      ["02", "Keep the language suitable", "No explicit, sexual, violent, hateful, or harassing content. Write the way you would at the Placement Cell counter."],
+      ["03", "Use your own identity", "Give your own student ID when a question is about you. Do not look up, register, withdraw, or open a ticket for someone else."],
+      ["04", "Leave secrets out of the chat", "Do not paste passwords, OTPs, portal credentials, offer-letter scans, or other private documents."],
+      ["05", "Actions need a clear instruction", "The assistant checks status when you ask. It registers, withdraws, or raises a ticket only when you explicitly tell it to."],
+      ["06", "Do not ask it to bend the rules", "No forged resumes, fake CGPAs, impersonating staff, or requests to skip eligibility, attendance, or CRP requirements."],
+      ["07", "Trust the cited source", "Figures should come from a policy file or a live tool. If the source says none, the desk did not find that fact."],
+      ["08", "This is guidance, not the final office", "Offer disputes, penalties, and emergencies go to the Placement Cell. The chat is a grounded assistant, not the authority on your record."]
+    ];
+
+    const thread = document.getElementById("thread");
+    const form = document.getElementById("composer");
+    const queryBox = document.getElementById("query");
+    const sendBtn = document.getElementById("send");
+    const count = document.getElementById("count");
+    let messages = load().messages;
+    let confirmClear = false;
+
+    function load() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE) || "{}");
+        return {
+          messages: Array.isArray(raw.messages) ? raw.messages : [],
+          accepted: raw.accepted === true
+        };
+      } catch (err) {
+        return { messages: [], accepted: false };
+      }
+    }
+    function save() {
+      const prev = load();
+      localStorage.setItem(STORE, JSON.stringify({
+        messages: messages.slice(-80),
+        accepted: prev.accepted
+      }));
+    }
+    function setAccepted() {
+      const prev = load();
+      prev.accepted = true;
+      localStorage.setItem(STORE, JSON.stringify(prev));
+      document.getElementById("gate").hidden = true;
+    }
+
+    function stamp(at) {
+      const d = new Date(at);
+      return d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    }
+
+    function addBubble(entry, animate) {
+      const wrap = document.createElement("article");
+      wrap.className = "msg " + (entry.role === "user" ? "user" : entry.role === "error" ? "error assistant" : "assistant");
+      if (!animate) wrap.style.animation = "none";
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = entry.text;
+      wrap.appendChild(bubble);
+      if (entry.role !== "welcome") {
+        const time = document.createElement("div");
+        time.className = "time";
+        time.textContent = stamp(entry.at);
+        wrap.appendChild(time);
+      }
+      if (entry.source) {
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const chip = document.createElement("span");
+        chip.className = "chip" + (entry.source === "none" ? " none" : "");
+        chip.textContent = entry.source === "none" ? "No source cited" : entry.source;
+        meta.appendChild(chip);
+        if (entry.role === "assistant") {
+          const copy = document.createElement("button");
+          copy.type = "button";
+          copy.className = "copy";
+          copy.textContent = "Copy";
+          copy.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(entry.text);
+              copy.textContent = "Copied";
+              setTimeout(() => { copy.textContent = "Copy"; }, 1200);
+            } catch (err) {
+              copy.textContent = "Copy failed";
+            }
+          });
+          meta.appendChild(copy);
+        }
+        wrap.appendChild(meta);
+      }
+      if (entry.reasoning) {
+        const reason = document.createElement("div");
+        reason.className = "reason";
+        reason.textContent = entry.reasoning;
+        wrap.appendChild(reason);
+      }
+      if (entry.raw) {
+        const det = document.createElement("details");
+        det.className = "raw-json";
+        const sum = document.createElement("summary");
+        sum.textContent = "Inspect emitted JSON";
+        const pre = document.createElement("pre");
+        pre.textContent = JSON.stringify(entry.raw, null, 2);
+        det.append(sum, pre);
+        wrap.appendChild(det);
+      }
+      thread.appendChild(wrap);
+      thread.scrollTop = thread.scrollHeight;
+      return wrap;
+    }
+
+    function sendOneClick(text) {
+      if (sendBtn.disabled) return;
+      showView("chat");
+      queryBox.value = text;
+      queryBox.dispatchEvent(new Event("input"));
+      form.requestSubmit();
+    }
+
+    function welcome() {
+      const wrap = document.createElement("article");
+      wrap.className = "msg welcome";
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = "I look up Atlas SkillTech placement policy and live records. Click any starter to ask immediately, or type your own question.";
+      const starters = document.createElement("div");
+      starters.className = "starters";
+      EXAMPLES.forEach((text) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "prompt";
+        btn.textContent = text;
+        btn.addEventListener("click", () => sendOneClick(text));
+        starters.appendChild(btn);
+      });
+      bubble.appendChild(starters);
+      wrap.appendChild(bubble);
+      thread.appendChild(wrap);
+    }
+
+    const quickStrip = document.getElementById("quick-strip");
+    QUICK_CHIPS.forEach(([label, text]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "qchip";
+      btn.textContent = label;
+      btn.title = text;
+      btn.addEventListener("click", () => sendOneClick(text));
+      quickStrip.appendChild(btn);
+    });
+
+    function renderAll() {
+      thread.innerHTML = "";
+      if (!messages.length) {
+        welcome();
+        return;
+      }
+      messages.forEach((entry) => addBubble(entry, false));
+    }
+
+    function showView(name) {
+      document.querySelectorAll(".view").forEach((el) => el.classList.toggle("on", el.id === "view-" + name));
+      document.querySelectorAll("nav button").forEach((btn) => btn.classList.toggle("active", btn.dataset.view === name));
+    }
+    document.querySelectorAll("nav button").forEach((btn) => {
+      btn.addEventListener("click", () => showView(btn.dataset.view));
+    });
+
+    FAQ.forEach(([q, a], i) => {
+      const d = document.createElement("details");
+      d.className = "faq";
+      d.style.animationDelay = (i * 40) + "ms";
+      const s = document.createElement("summary");
+      s.textContent = q;
+      const p = document.createElement("p");
+      p.textContent = a;
+      d.append(s, p);
+      document.getElementById("faq").appendChild(d);
+    });
+    RULES.forEach(([n, title, body], i) => {
+      const card = document.createElement("article");
+      card.className = "rule";
+      card.style.animationDelay = (i * 50) + "ms";
+      const num = document.createElement("b");
+      num.textContent = n;
+      const copy = document.createElement("div");
+      const h = document.createElement("h3");
+      h.textContent = title;
+      const p = document.createElement("p");
+      p.textContent = body;
+      copy.append(h, p);
+      card.append(num, copy);
+      document.getElementById("rules").appendChild(card);
+    });
+
+    async function refreshHealth() {
+      const dot = document.getElementById("dot");
+      const label = document.getElementById("health");
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        dot.className = "dot ok";
+        label.textContent = "Model ready · " + data.provider + " · " + data.model;
+      } catch (err) {
+        dot.className = "dot bad";
+        label.textContent = "Cannot reach the local server.";
+      }
+    }
+
+    queryBox.addEventListener("input", () => {
+      count.textContent = queryBox.value.length + " / 4000";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const query = queryBox.value.trim();
+      if (!query || sendBtn.disabled) return;
+      const userEntry = { role: "user", text: query, at: Date.now() };
+      messages.push(userEntry);
+      save();
+      addBubble(userEntry, true);
+      queryBox.value = "";
+      count.textContent = "0 / 4000";
+      sendBtn.disabled = true;
+      const pending = addBubble({ role: "assistant", text: "", at: Date.now() }, true);
+      pending.classList.add("pending");
+      pending.querySelector(".bubble").innerHTML = 'Checking policy and live records<span class="dots"><span></span><span></span><span></span></span>';
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query })
+        });
+        const data = await res.json();
+        pending.remove();
+        if (!res.ok) {
+          const errEntry = { role: "error", text: data.error || "Something went wrong.", at: Date.now() };
+          messages.push(errEntry);
+          save();
+          addBubble(errEntry, true);
+        } else {
+          const reply = {
+            role: "assistant",
+            text: data.answer || "No answer returned.",
+            source: data.source || "",
+            reasoning: data.confidence_or_reasoning || "",
+            raw: data,
+            at: Date.now()
+          };
+          messages.push(reply);
+          save();
+          addBubble(reply, true);
+          document.getElementById("live-json").textContent = JSON.stringify(data, null, 2);
+        }
+      } catch (err) {
+        pending.remove();
+        const errEntry = { role: "error", text: "The request failed before a reply arrived. If the model is still loading, try again.", at: Date.now() };
+        messages.push(errEntry);
+        save();
+        addBubble(errEntry, true);
+      } finally {
+        sendBtn.disabled = false;
+        queryBox.focus();
+      }
+    });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      const btn = document.getElementById("clear");
+      if (!messages.length) return;
+      if (!confirmClear) {
+        confirmClear = true;
+        btn.textContent = "Click again to erase this chat";
+        btn.classList.add("confirm");
+        setTimeout(() => {
+          confirmClear = false;
+          btn.textContent = "Clear conversation";
+          btn.classList.remove("confirm");
+        }, 2500);
+        return;
+      }
+      messages = [];
+      save();
+      confirmClear = false;
+      btn.textContent = "Clear conversation";
+      btn.classList.remove("confirm");
+      renderAll();
+    });
+
+    queryBox.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    document.getElementById("accept").addEventListener("click", setAccepted);
+    if (!load().accepted) document.getElementById("gate").hidden = false;
+
+    async function loadMeta() {
+      try {
+        const res = await fetch("/api/meta");
+        const meta = await res.json();
+        document.getElementById("sample-ref").textContent =
+          "Students: " + meta.sample_ids.students.join(", ") +
+          " | Drives: " + meta.sample_ids.drives.join(", ") +
+          " | Tickets: " + meta.sample_ids.tickets.join(", ");
+        const toolWrap = document.getElementById("tool-chips");
+        toolWrap.innerHTML = "";
+        meta.tools.forEach((t) => {
+          const el = document.createElement("span");
+          el.className = "qchip";
+          el.style.cursor = "default";
+          el.textContent = t;
+          toolWrap.appendChild(el);
+        });
+        const docWrap = document.getElementById("doc-chips");
+        const docPrev = document.getElementById("doc-preview");
+        docWrap.innerHTML = "";
+        meta.docs.forEach((d) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "qchip";
+          btn.textContent = d.file;
+          btn.addEventListener("click", () => {
+            docWrap.querySelectorAll(".qchip").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            docPrev.style.display = "block";
+            docPrev.textContent = d.content;
+          });
+          docWrap.appendChild(btn);
+        });
+      } catch (err) {}
+    }
+
+    document.getElementById("reset-state").addEventListener("click", async () => {
+      const btn = document.getElementById("reset-state");
+      try {
+        await fetch("/api/reset", { method: "POST" });
+        btn.textContent = "Reset ✓";
+        setTimeout(() => { btn.textContent = "Reset Tools"; }, 1400);
+      } catch (err) {}
+    });
+
+    renderAll();
+    refreshHealth();
+    loadMeta();
+  </script>
+</body>
+</html>

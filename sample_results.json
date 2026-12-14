@@ -1,0 +1,104 @@
+[
+  {
+    "query": "What are the basic eligibility rules to sit for placements?",
+    "answer": "To be eligible for campus placements, a final-year student must meet the following criteria: CGPA of at least 6.0 (companies may set higher cut-offs), no active backlog on the drive date (cleared backlogs are acceptable), overall attendance of at least 75% in the last semester, completion of the Career Readiness Program, registration on the placement portal by 31 July of the final year, and a verified resume.",
+    "source": "document: placement_eligibility.txt",
+    "confidence_or_reasoning": "The eligibility rules are explicitly outlined in the 'placement_eligibility.txt' document."
+  },
+  {
+    "query": "What are the CTC tiers?",
+    "answer": "CTC tiers are defined as follows:\n- Tier 3: Below Rs 6 LPA\n- Tier 2: Rs 6 LPA to below Rs 12 LPA\n- Tier 1: Rs 12 LPA and above\n\nA student placed in Tier 3 may sit only for Tier 2 and Tier 1 drives. A student placed in Tier 2 may sit only for Tier 1 drives. A student placed in Tier 1 cannot sit for any further drives. The tier of a student is that of the best offer held.",
+    "source": "document: one_offer_tier_policy.txt",
+    "confidence_or_reasoning": "The CTC tiers and their definitions are explicitly mentioned in the provided policy documents."
+  },
+  {
+    "query": "Which parts of CTC are counted for deciding the tier?",
+    "answer": "The tier is decided based on the fixed annual CTC, which includes base salary plus fixed allowances. Variable pay, performance bonus, joining or relocation bonus, and ESOPs are excluded from the calculation.",
+    "source": "document: ctc_definition.txt",
+    "confidence_or_reasoning": "The answer is derived from the CTC Definition for Tiering document."
+  },
+  {
+    "query": "How long is the mandatory internship and how many credits?",
+    "answer": "The mandatory internship lasts for 8 weeks and is worth 4 credits. It is completed after Semester 6. Off-campus internships require a No-Objection Certificate (NOC) from the Placement Cell, which is allowed within 5 working days. The completion certificate and internship report must be submitted within 15 days of the internship ending; otherwise, the credits are withheld and graduation may be put on hold.",
+    "source": "document: internship_policy.txt",
+    "confidence_or_reasoning": "The information is directly retrieved from the Internship Policy document."
+  },
+  {
+    "query": "What is the required resume format?",
+    "answer": "The required resume format is a one-page PDF file named 'RollNo_Name.pdf' using the university template. The Placement Cell verifies resumes within 3 working days of upload. Any false claims may lead to debarment for the season.",
+    "source": "document: resume_profile_rules.txt",
+    "confidence_or_reasoning": "The resume format requirements are explicitly stated in the 'resume_profile_rules.txt' document."
+  },
+  {
+    "query": "How long do I have to decide on a PPO?",
+    "answer": "You have 7 days to decide on a Pre-Placement Offer (PPO) from an internship. The student must accept or decline the PPO letter within this period.",
+    "source": "document: ppo_policy.txt",
+    "confidence_or_reasoning": "The PPO policy explicitly states that the student must accept or decline within 7 days of receiving the PPO letter."
+  },
+  {
+    "query": "When should I upload my offer letter?",
+    "answer": "You should upload your offer letter on the portal within 3 working days of receipt. The Placement Cell verifies it within 5 working days. A fake or altered letter leads to debarment and disciplinary action.",
+    "source": "document: offer_letter_submission.txt",
+    "confidence_or_reasoning": "The policy document 'offer_letter_submission.txt' explicitly states the timeline and consequences for uploading offer letters."
+  },
+  {
+    "query": "What is the dress code and reporting time for drives?",
+    "answer": "Formal attire is mandatory for drives. Carry the ID card and report 30 minutes before the reporting time. Keep phones on silent. Do not leave a selection process midway without permission from the Placement Officer.",
+    "source": "document: dress_code_conduct.txt",
+    "confidence_or_reasoning": "The dress code and reporting time for drives are specified in the 'Dress Code and Conduct' policy document."
+  },
+  {
+    "query": "What is the status of the NimbusSoft drive?",
+    "answer": "NimbusSoft is hiring for Software Engineer Trainee. Total CTC is 5.5 LPA and fixed CTC is 5.5 LPA (Tier 3). Minimum CGPA is 6.0. Registration status: Registration Open. 60 hours remain before registration closes, and the drive is in 120 hours.",
+    "source": "tool: check_drive_status",
+    "confidence_or_reasoning": "The status, CTC, minimum CGPA, and deadlines are derived from the drive details provided by the `check_drive_status` function."
+  },
+  {
+    "query": "Am I eligible for placements? My ID is P3003.",
+    "answer": "You are currently ineligible for placements due to 1 active backlog(s). You cannot register for any drive until these issues are resolved. Please address your backlogs to become eligible.",
+    "source": "tool: check_eligibility",
+    "confidence_or_reasoning": "Based on the check_eligibility tool response, you have 1 active backlog, which makes you ineligible for placements."
+  },
+  {
+    "query": "What is my application status for NimbusSoft? ID P3001.",
+    "answer": "Your application status for NimbusSoft is 'Shortlisted for Technical Interview'.",
+    "source": "tool: check_application_status",
+    "confidence_or_reasoning": "The application status was retrieved using the check_application_status function, and the result is consistent with the placement eligibility and drive withdrawal rules."
+  },
+  {
+    "query": "Register me (P3001) for Zenith Analytics.",
+    "answer": "You have been successfully registered for Zenith Analytics.",
+    "source": "tool: register_for_drive",
+    "confidence_or_reasoning": "The registration was confirmed through the register_for_drive function, and the rules for drive registration are cited."
+  },
+  {
+    "query": "What is the status of ticket TKT-9002?",
+    "answer": "The status of ticket TKT-9002 is 'Resolved', and it was assigned to 'Placement Cell - Portal Support'. It was created 8 days ago.",
+    "source": "tool: get_ticket_status",
+    "confidence_or_reasoning": "The ticket status was retrieved using the get_ticket_status function."
+  },
+  {
+    "query": "I'm P3005, placed at Zenith for 9 LPA. Can I apply to NimbusSoft?",
+    "answer": "Under the One-Offer Tier Policy, students placed in Tier 2 may only apply for Tier 1 drives. Since you are placed in Tier 2 (with an offer of 9 LPA from Zenith), you are ineligible to apply for NimbusSoft, which is a Tier 3 drive. Please refer to the One-Offer Tier Policy for further details.",
+    "source": "document: one_offer_tier_policy.txt + tool: check_drive_status + tool: check_eligibility",
+    "confidence_or_reasoning": "The One-Offer Tier Policy explicitly states that students placed in Tier 2 may only apply for Tier 1 drives, and the CTC definition confirms the tiering criteria."
+  },
+  {
+    "query": "P3004 here - can I register for NimbusSoft?",
+    "answer": "To be eligible for placements, students must complete the Career Readiness Program (CRP) with at least 80% attendance, which equals 32 hours out of the required 40 hours. Student P3004 has completed only 24 hours, which is below the required threshold. They must complete the remaining hours to obtain the CRP completion certificate and become eligible for placements and drive registrations.",
+    "source": "document: career_readiness_program.txt + tool: check_eligibility",
+    "confidence_or_reasoning": "The response is based on the CRP policy and the eligibility status of student P3004 as retrieved from the system."
+  },
+  {
+    "query": "What stipend does Atlas pay during the CRP?",
+    "answer": "The Career Readiness Program (CRP) does not specify a stipend in the provided policy documents.",
+    "source": "none",
+    "confidence_or_reasoning": "The CRP policy document does not mention any stipend or financial compensation for participants."
+  },
+  {
+    "query": "Can I register?",
+    "answer": "Please provide your student ID to check your eligibility for registration.",
+    "source": "none",
+    "confidence_or_reasoning": "The question lacks a student ID, which is required to check eligibility."
+  }
+]

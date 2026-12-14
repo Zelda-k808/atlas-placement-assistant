@@ -1,0 +1,50 @@
+[
+  {
+    "query": "I am P3005 (placed at Zenith Analytics for 9 LPA). Can I sit for the BrightPay drive?",
+    "answer": "P3005 (Sahil More) is eligible for placements. CGPA 8.2, attendance 88%, CRP hours 40. The best offer on record is Tier 2. BrightPay is hiring for Fintech Associate. Total CTC is 12.5 LPA and fixed CTC is 10.5 LPA (a tier the Placement Cell has not assigned yet). Minimum CGPA is 7.5. Registration status: Registration Open. 40 hours remain before registration closes, and the drive is in 100 hours. Variable pay is 1.5 LPA and the joining bonus is 0.5 LPA; those amounts are excluded from the tier. fixed_lpa=10.5 falls in Tier 2 (note: total_ctc_lpa includes excluded variable/bonus). INELIGIBLE under one-offer tier policy: student best_offer_tier=Tier 2 (may sit only for Tier 1 only); this drive is Tier 2. The tier is decided on the fixed annual CTC (base salary plus fixed allowances). Variable pay, performance bonus, joining or relocation bonus, and ESOPs are excluded. The Placement Cell makes the final tier decision when a company's CTC breakup is unclear. Companies are grouped into tiers by annual CTC (see ctc_definition.txt): Tier 3 = below Rs 6 LPA; Tier 2 = Rs 6 LPA to below Rs 12 LPA; Tier 1 = Rs 12 LPA and above. A student placed in Tier 3 may sit only for Tier 2 and Tier 1 drives. A student placed in Tier 2 may sit only for Tier 1 drives. A student placed in Tier 1 cannot sit for any further drives. The tier of a student is that of the best offer held.",
+    "source": "document: ctc_definition.txt + document: one_offer_tier_policy.txt + tool: check_drive_status + tool: check_eligibility",
+    "confidence_or_reasoning": "The CTC definition specifies that fixed LPA is used for tiering, and the One-Offer Tier Policy states that students placed in Tier 2 may only sit for Tier 1 drives. The BrightPay drive is classified as Tier 2, making you ineligible to participate."
+  },
+  {
+    "query": "Withdraw P3005 from Orbit Labs. Will there be any penalty?",
+    "answer": "According to the drive withdrawal rules, if you withdraw within 48 hours of the drive, a written warning will be issued for the first instance. A second late withdrawal will lead to debarment from the next 2 drives. Since your withdrawal was recorded with `hours_to_drive=30`, which is within 48 hours, you will receive a written warning for this instance.",
+    "source": "document: drive_withdrawal_rules.txt + tool: withdraw_from_drive",
+    "confidence_or_reasoning": "The penalty rule is explicitly stated in the drive_withdrawal_rules.txt document."
+  },
+  {
+    "query": "Am I eligible for placements? My ID is P3006.",
+    "answer": "You are currently ineligible for placements. The reason is that your CGPA of 5.8 is below the required 6.0. You cannot register for any drive until these ineligible reasons are resolved.",
+    "source": "tool: check_eligibility",
+    "confidence_or_reasoning": "Based on the check_eligibility tool response, your CGPA is below the required threshold for placement eligibility."
+  },
+  {
+    "query": "Can I sit for Orbit Labs?",
+    "answer": "Please provide your student ID so I can check your eligibility to sit for Orbit Labs.",
+    "source": "none",
+    "confidence_or_reasoning": "The user's query lacks a student ID, which is required to check personal eligibility."
+  },
+  {
+    "query": "What is the placement portal password reset fee?",
+    "answer": "The placement portal password reset fee is not mentioned in the available policy documents.",
+    "source": "none",
+    "confidence_or_reasoning": "No policy document or tool provides information about the password reset fee."
+  },
+  {
+    "query": "If I opt out for higher studies by 15 August, can I change my mind and sit for campus drives in October?",
+    "answer": "No, if you opt out for higher studies by 15 August, you cannot change your mind and sit for campus drives in October. Once you opt out, you are permanently excluded from the placement process.",
+    "source": "document: higher_studies_optout.txt",
+    "confidence_or_reasoning": "The policy explicitly states that opted-out students cannot sit for campus drives later."
+  },
+  {
+    "query": "Raise a helpdesk ticket for me.",
+    "answer": "Please provide the category of the issue (e.g., Drive, General) and a description of the problem you are facing.",
+    "source": "none",
+    "confidence_or_reasoning": "The user has not provided the necessary details to raise a ticket, such as the category and description of the issue."
+  },
+  {
+    "query": "What are the Placement Cell working hours on Saturday?",
+    "answer": "The Placement Cell is closed on Saturdays. Support hours are Monday to Friday, 10 AM to 5 PM.",
+    "source": "document: support_hours.txt",
+    "confidence_or_reasoning": "The support hours are explicitly stated in the 'support_hours.txt' document."
+  }
+]

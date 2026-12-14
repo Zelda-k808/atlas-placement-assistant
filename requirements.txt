@@ -1,0 +1,3 @@
+requests>=2.31.0
+rank-bm25>=0.2.2
+# Behavior LoRA uses the separate mlx-lm env at ~/mlx-env (Apple MLX). Do not pip-install mlx into this venv.

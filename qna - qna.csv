@@ -1,0 +1,18 @@
+query,expected_answer,source,type
+What are the basic eligibility rules to sit for placements?,"CGPA at least 6.0, no active backlog, 75% attendance in the last semester, CRP completed, portal registration by 31 July, verified resume.",document: placement_eligibility.txt,doc
+What are the CTC tiers?,Tier 3: below Rs 6 LPA; Tier 2: Rs 6 to below 12 LPA; Tier 1: Rs 12 LPA and above.,document: one_offer_tier_policy.txt,doc
+Which parts of CTC are counted for deciding the tier?,"Only fixed annual CTC (base + fixed allowances); variable pay, joining/relocation bonus and ESOPs are excluded.",document: ctc_definition.txt,doc
+How long is the mandatory internship and how many credits?,"8 weeks after Semester 6, 4 credits.",document: internship_policy.txt,doc
+What is the required resume format?,"One page, university template, PDF, named RollNo_Name.pdf; verified within 3 working days.",document: resume_profile_rules.txt,doc
+How long do I have to decide on a PPO?,"7 days from the PPO letter; once accepted, you are treated as placed.",document: ppo_policy.txt,doc
+When should I upload my offer letter?,Within 3 working days; it is verified within 5 working days.,document: offer_letter_submission.txt,doc
+What is the dress code and reporting time for drives?,Formal attire; report 30 minutes before reporting time with ID card.,document: dress_code_conduct.txt,doc
+What is the status of the NimbusSoft drive?,"NimbusSoft: Software Engineer Trainee, Rs 5.5 LPA, Tier 3, min CGPA 6.0, registration open (60 hours to close, drive in 120 hours).",tool: check_drive_status,tool
+Am I eligible for placements? My ID is P3003.,Not eligible: 1 active backlog.,tool: check_eligibility,tool
+What is my application status for NimbusSoft? ID P3001.,Shortlisted for Technical Interview.,tool: check_application_status,tool
+Register me (P3001) for Zenith Analytics.,"Registration successful (CGPA 7.4 meets the 7.0 cut-off, unplaced, registration open).",tool: register_for_drive,tool
+What is the status of ticket TKT-9002?,TKT-9002 is resolved.,tool: get_ticket_status,tool
+"I'm P3005, placed at Zenith for 9 LPA. Can I apply to NimbusSoft?","No. Zenith is Tier 2; P3005 can only sit for Tier 1 drives, and NimbusSoft is Tier 3.",document: one_offer_tier_policy.txt + tool: check_eligibility + tool: check_drive_status,mixed
+P3004 here - can I register for NimbusSoft?,"No. CRP hours completed are 24 of the required 32 (80% of 40), so P3004 is not eligible until CRP is completed.",document: career_readiness_program.txt + tool: check_eligibility,mixed
+What stipend does Atlas pay during the CRP?,Not available in documents or tools.,none,trick
+Can I register?,Ambiguous: ask for student ID and which company/drive.,none,ambiguous

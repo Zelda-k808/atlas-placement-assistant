@@ -1,0 +1,4 @@
+One-Offer Tier Policy
+Companies are grouped into tiers by annual CTC (see ctc_definition.txt): Tier 3 = below Rs 6 LPA; Tier 2 = Rs 6 LPA to below Rs 12 LPA; Tier 1 = Rs 12 LPA and above.
+A student placed in Tier 3 may sit only for Tier 2 and Tier 1 drives. A student placed in Tier 2 may sit only for Tier 1 drives. A student placed in Tier 1 cannot sit for any further drives.
+The tier of a student is that of the best offer held.
